@@ -1,0 +1,18 @@
+PROMPT 1 - TCP SYN
+
+Estoy analizando una captura de Wireshark correspondiente a un paquete TCP SYN enviado desde mi computadora al servidor 167.157.26.90 por el puerto 80. Explica de manera sencilla y técnica los campos Source Port, Destination Port, TCP Segment Length, Sequence Number, Raw Sequence Number, Next Sequence Number, Acknowledgment Number, Header Length, Flags SYN, Window, Checksum, Urgent Pointer y TCP Options. Explica además la función de MSS, Window Scale, SACK Permitted y NOP, y cómo participa este paquete SYN en el Three-Way Handshake de TCP.
+PROMPT 2 - TCP SYN-ACK
+
+Analiza una cabecera TCP capturada en Wireshark correspondiente al segundo paquete del Three-Way Handshake. El paquete tiene Source Port 80, Destination Port 49674, Sequence Number relativo 0, Sequence Number raw 3257252156, Acknowledgment Number relativo 1, Acknowledgment Number raw 3346640476, Header Length 32 bytes, Flags 0x012 SYN-ACK y Window 29200. Explica cada campo y especialmente por qué el ACK es igual al número de secuencia inicial del cliente más uno.
+PROMPT 3 - TCP ACK
+
+Analiza una cabecera TCP de Wireshark correspondiente al tercer paquete del Three-Way Handshake. Los campos son Source Port 49674, Destination Port 80, Sequence Number relativo 1, Sequence Number raw 3346640476, Acknowledgment Number relativo 1, Acknowledgment Number raw 3257252157, Header Length 20 bytes, Flags 0x010 ACK, Window 255, Calculated Window Size 65280, Window Scaling Factor 256 y TCP Segment Len 0. Explica cada campo y cómo este ACK completa el establecimiento de la conexión TCP.
+PROMPT 4 - UDP/DNS
+
+Estoy analizando en Wireshark una consulta DNS de tipo A para www.google.com enviada mediante UDP. La cabecera UDP tiene Source Port 56015, Destination Port 53, Length 40 bytes, Checksum 0x88fc y UDP Payload de 32 bytes. Explica en términos sencillos y técnicos la función de cada campo, cómo se calcula la longitud total y por qué DNS utiliza normalmente el puerto 53. Explica también la principal diferencia entre UDP y TCP respecto al establecimiento de conexión.
+PROMPT 5 - CABECERA DNS
+
+Analiza una captura de Wireshark de una consulta DNS para www.google.com transportada mediante UDP. La cabecera DNS presenta Transaction ID 0x0002, Flags 0x0100 Standard query, Questions 1, Answer RRs 0, Authority RRs 0 y Additional RRs 0. La consulta es de tipo A para www.google.com. Explica la función de cada campo y cómo el Transaction ID permite relacionar una consulta con su respuesta.
+PROMPT 6 - RTP SOBRE UDP
+
+Analiza esta cabecera RTP sobre UDP: puertos 5000 -> 2006, UDP Length 260, RTP Version 2, Padding False, Extension False, CSRC 0, Marker True, Payload Type 8 G.711 PCMA, Sequence Number 59133, Timestamp 240 y SSRC 0xdee0ee8f. Explica cada campo y cómo Sequence Number y Timestamp ayudan a transportar audio en tiempo real.
