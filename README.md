@@ -1,2 +1,3 @@
-# An-lisis-de-Cabeceras
-Tarea de programacion web
+# Análisis de cabeceras con Wireshark
+
+Análisis de TCP, UDP/DNS y RTP realizado mediante Wireshark.
