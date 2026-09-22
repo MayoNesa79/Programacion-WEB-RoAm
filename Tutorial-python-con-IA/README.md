@@ -2,7 +2,7 @@
 
 **Nombre del proyecto:** tutorial-python
 
-**Nombre del estudiante:** [Escribe aquí tu nombre completo]
+**Nombre del estudiante:** Aaron David Rafael Montaño 
 
 ## Descripción de la actividad
 
