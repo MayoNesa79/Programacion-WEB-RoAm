@@ -1,1 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial de Python</title>
+</head>
 
+<body>
+
+    <header>
+        <h1>Tutorial de Python</h1>
+        <p>Introducción a la programación con Python</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#introduccion">Introducción</a></li>
+            <li><a href="#variables">Variables</a></li>
+            <li><a href="#condicionales">Condicionales</a></li>
+            <li><a href="#bucles">Bucles</a></li>
+            <li><a href="#funciones">Funciones</a></li>
+            <li><a href="#prompt">Prompt utilizado</a></li>
+    </nav>
+
+    <main>
+
+        <article>
+            <header>
+                <h2>Aprendiendo Python desde cero</h2>
+                <p>
+                    Python es un lenguaje de programación de alto nivel,
+                    conocido por su sintaxis sencilla y facilidad de aprendizaje.
+                </p>
+            </header>
+
+            <section id="introduccion">
+                <h2>1. Introducción a Python</h2>
+
+                <p>
+                    Python permite desarrollar diferentes tipos de aplicaciones,
+                    desde programas sencillos hasta sistemas complejos,
+                    análisis de datos e inteligencia artificial.
+                </p>
+
+                <pre><code>print("Hola, mundo")</code></pre>
+
+                <p>
+                    La función <code>print()</code> permite mostrar información
+                    en la pantalla.
+                </p>
+            </section>
+
+            <section id="variables">
+                <h2>2. Variables</h2>
+
+                <p>
+                    Las variables permiten almacenar información que puede ser
+                    utilizada posteriormente dentro de un programa.
+                </p>
+
+                <pre><code>nombre = "Carlos"
+edad = 20
+altura = 1.75
+
+print(nombre)
+print(edad)
+print(altura)</code></pre>
+            </section>
+
+            <section id="condicionales">
+                <h2>3. Condicionales</h2>
+
+                <p>
+                    Las estructuras condicionales permiten ejecutar diferentes
+                    instrucciones dependiendo de una condición.
+                </p>
+
+                <pre><code>edad = 18
+
+if edad >= 18:
+    print("Eres mayor de edad")
+else:
+    print("Eres menor de edad")</code></pre>
+            </section>
+
+            <section id="bucles">
+                <h2>4. Bucles</h2>
+
+                <p>
+                    Los bucles permiten repetir un conjunto de instrucciones
+                    varias veces.
+                </p>
+
+                <h3>Bucle for</h3>
+
+                <pre><code>for numero in range(5):
+    print(numero)</code></pre>
+
+                <h3>Bucle while</h3>
+
+                <pre><code>contador = 0
+
+while contador < 5:
+    print(contador)
+    contador += 1</code></pre>
+            </section>
+
+            <section id="funciones">
+                <h2>5. Funciones</h2>
+
+                <p>
+                    Las funciones permiten organizar el código en bloques
+                    reutilizables.
+                </p>
+
+                <pre><code>def saludar(nombre):
+    print("Hola", nombre)
+
+saludar("Carlos")</code></pre>
+            </section>
+
+            <section>
+                <h2>6. Ejercicio práctico</h2>
+
+                <p>
+                    Crea un programa que solicite al usuario su edad e indique
+                    si es mayor o menor de edad.
+                </p>
+
+                <pre><code>edad = int(input("Ingresa tu edad: "))
+
+if edad >= 18:
+    print("Eres mayor de edad")
+else:
+    print("Eres menor de edad")</code></pre>
+            </section>
+        </article>
+
+        <aside id="prompt">
+            <h2>Prompt utilizado para generar el contenido</h2>
+
+            <p>
+                El siguiente prompt fue utilizado para solicitar a una IA
+                la generación del contenido del tutorial:
+            </p>
+
+            <blockquote>
+                Genera un tutorial básico de Python para estudiantes que
+                están comenzando a programar. Explica de forma sencilla las
+                variables, condicionales, bucles y funciones. Incluye ejemplos
+                de código y un ejercicio práctico al final.
+            </blockquote>
+
+            <h3>Contenido generado por IA</h3>
+
+            <p>
+                El contenido del tutorial fue generado y posteriormente
+                organizado utilizando HTML mediante elementos semánticos.
+            </p>
+        </aside>
+
+    </main>
+
+    <footer>
+        <p>Tutorial de Python - HTML Semántico</p>
+        <p>Contenido generado con asistencia de Inteligencia Artificial.</p>
+    </footer>
+
+</body>
+</html>
