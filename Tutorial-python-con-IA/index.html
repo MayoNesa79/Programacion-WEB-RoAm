@@ -2,97 +2,331 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<!-- Viewport: el ancho se adapta al dispositivo y permite ampliar con zoom. -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Tutorial introductorio de Python para estudiantes universitarios que comienzan a programar.">
 <title>Tutorial introductorio de Python</title>
+<style>
+
+
+/* MOBILE FIRST: estos estilos base funcionan primero en celular.
+   Luego se amplían con min-width, orientación y reglas de impresión. */
+:root { --ink:#172d3c; --muted:#596a73; --paper:#f5f5ef; --white:#fff; --blue:#205bda; --line:#dce2e3; --yellow:#f6ce60; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; scroll-padding-top:90px; }
+body { margin:0; background:var(--paper); color:var(--ink); font-family:Arial,Helvetica,sans-serif; line-height:1.7; }
+a { color:var(--blue); text-underline-offset:4px; }
+a:hover { text-decoration:underline; }
+a:focus-visible,pre:focus-visible { outline:3px solid var(--blue); outline-offset:5px; }
+.skip { position:absolute; top:-100px; left:16px; padding:12px; background:white; z-index:5; }
+.skip:focus { top:12px; }
+.wrap { width:calc(100% - 32px); margin-inline:auto; }
+.topbar { background:var(--paper); border-bottom:1px solid var(--line); }
+.topbar .wrap { min-height:72px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 16px; padding-block:12px; }
+.brand { display:flex; align-items:center; gap:11px; color:var(--ink); text-decoration:none; font-size:17px; font-weight:800; letter-spacing:-.7px; }
+.logo { width:38px; height:38px; display:grid; place-items:center; background:var(--blue); color:white; border-radius:11px; font-family:monospace; font-size:18px; letter-spacing:-2px; }
+.toplinks { display:flex; align-items:center; gap:12px; font-size:13px; font-weight:bold; }
+.toplinks a { display:inline-flex; align-items:center; min-height:44px; color:var(--ink); text-decoration:none; }
+.toplinks .nav-cta { border:1px solid var(--ink); border-radius:7px; padding:8px 15px; }
+.hero { padding:36px 0 20px; }
+.hero-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:30px; align-items:center; }
+.eyebrow { font-size:11px; font-weight:800; letter-spacing:2px; color:var(--blue); margin:0 0 15px; }
+.pill { display:inline-flex; gap:8px; align-items:center; background:#e4ebdc; color:#355033; border-radius:30px; padding:5px 12px; font-size:11px; font-weight:bold; letter-spacing:1px; }
+h1 { font-size:clamp(36px,9vw,48px); line-height:1.08; letter-spacing:-2px; margin:21px 0; max-width:650px; }
+h1 em { font-style:normal; color:var(--blue); }
+.hero-copy { color:var(--muted); max-width:470px; font-size:16px; }
+.actions { display:flex; flex-wrap:wrap; align-items:center; gap:20px; margin-top:29px; }
+.button { display:inline-block; background:var(--blue); color:white; border-radius:7px; padding:12px 21px; font-size:14px; font-weight:bold; text-decoration:none; }
+.button:hover { background:#1647b2; text-decoration:none; }
+.text-link { font-size:14px; font-weight:bold; color:var(--ink); }
+.editor { background:#172d3c; color:#edf3f6; border-radius:15px; box-shadow:5px 5px 0 #e5e6dc; overflow:hidden; }
+.editor-bar { border-bottom:1px solid #3c4e5c; padding:12px; display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; align-items:center; font:11px monospace; color:#b4c3cd; }
+.dots { display:flex; gap:6px; }.dots i { width:8px; height:8px; border-radius:50%; background:#f6ce60; }.dots i:nth-child(2) { background:#8ab8a5; }.dots i:nth-child(3) { background:#6f8ead; }
+.editor pre { margin:0; padding:16px; background:none; border:0; font-size:13px; line-height:1.9; }
+.comment { color:#9bafbf; }.string { color:#f6ce60; }.keyword { color:#a5c1ff; }
+.output { margin:0 24px 23px; padding:14px 16px; background:#233e4f; border-left:3px solid var(--yellow); font:13px/1.7 monospace; }
+.output small { color:#aebfcb; display:block; font-size:10px; letter-spacing:2px; margin-bottom:5px; }
+.facts { display:flex; flex-wrap:wrap; gap:12px 20px; margin-top:30px; border-top:1px solid var(--line); padding-top:20px; color:var(--muted); font-size:12px; }
+.facts strong { color:var(--ink); font-size:15px; margin-right:6px; }
+.learning { display:grid; grid-template-columns:minmax(0,1fr); gap:24px; padding:24px 0 45px; align-items:start; }
+.sidebar { position:static; padding:18px; border:1px solid var(--line); border-radius:10px; min-width:0; }
+.sidebar h2 { font-size:17px; margin:0 0 4px; letter-spacing:-.4px; }
+.sidebar>p { font-size:12px; color:var(--muted); margin:0 0 18px; }
+.sidebar ol { display:grid; grid-template-columns:minmax(0,1fr); list-style:none; padding:0; margin:0; }
+.sidebar li a { display:flex; align-items:baseline; gap:11px; padding:11px 7px; min-height:44px; font-size:13px; line-height:1.5; color:var(--muted); text-decoration:none; border-radius:6px; }
+.sidebar li a:hover { color:var(--blue); background:#e7edfa; }
+.sidebar li span { color:var(--blue); font:11px monospace; flex-shrink:0; }
+.study-note { background:#eceee4; border-radius:8px; padding:16px; margin-top:22px; font-size:12px; }.study-note p { margin:6px 0 0; }
+.learning > div, .hero-grid > div, .lessons { min-width:0; }
+.lessons section { padding:24px 18px; background:white; border:1px solid var(--line); border-radius:12px; margin-bottom:24px; overflow-wrap:anywhere; }
+.lessons h2 { font-size:25px; line-height:1.2; letter-spacing:-.8px; margin:0 0 22px; }
+.lessons h3 { font-size:18px; margin:27px 0 12px; }
+.lessons p,.lessons li,.lessons dd { font-size:15px; }
+.lessons p { margin:14px 0; }
+.lessons .eyebrow { font-size:10px; margin:0 0 11px; }
+.lessons li { margin:7px 0; }
+.lessons ul,.lessons ol { padding-left:23px; }
+.lessons section>p:last-child { border-top:1px solid var(--line); padding-top:19px; margin-top:26px; font-size:12px; }
+.lessons section>p:last-child a { text-decoration:none; font-weight:bold; }
+.lessons>hr { display:none; }
+code { font-family:Consolas,'Courier New',monospace; font-size:.9em; }
+p code,li code,dt code,dd code { background:#eef2f7; color:#174ba6; padding:2px 5px; border-radius:4px; }
+figure { margin:22px 0; min-width:0; }
+figcaption { background:#edf1f5; padding:8px 16px; font-size:10px; color:var(--muted); letter-spacing:.7px; border:1px solid #dce2e8; border-bottom:0; border-radius:7px 7px 0 0; }
+pre { background:#152b3a; color:#f0f5f8; padding:15px; overflow-x:auto; max-width:100%; border-radius:0 0 7px 7px; margin:0; line-height:1.8; font-size:13px; tab-size:4; }
+pre code { font-size:inherit; }
+.instruction { border:1px solid var(--line); border-radius:8px; margin:12px 0; padding:13px 16px; }
+.instruction h3 { margin-top:0; font-size:16px; }
+dl { display:grid; grid-template-columns:70px minmax(0,1fr); gap:14px; background:#f6f8fa; border-radius:8px; padding:18px; }
+dd { margin:0; }
+.lessons .challenge { border-top:5px solid var(--yellow); }
+.resources { padding:24px; background:#e8eefb; border-radius:12px; }
+.resources h2 { margin:0 0 8px; font-size:23px; }.resources p { margin:0; font-size:14px; }
+footer { background:#172d3c; color:#d4dfe5; padding:32px 0; }
+footer .wrap { display:flex; flex-direction:column; align-items:flex-start; gap:15px; }
+footer strong { color:white; }footer p { margin:5px 0; font-size:12px; }footer a { color:#f6ce60; font-size:13px; }
+
+/* 1. PORTRAIT: el contenido conserva una sola columna en vertical. */
+@media screen and (orientation:portrait) {
+  .hero-grid { grid-template-columns:minmax(0,1fr); }
+  .actions { align-items:stretch; }
+}
+
+/* 2. Celulares anchos: el índice puede ocupar dos columnas. */
+@media screen and (min-width:480px) {
+  .wrap { width:calc(100% - 40px); }
+  .sidebar ol { grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 12px; }
+  .lessons section { padding:28px; }
+}
+
+/* 3. LANDSCAPE: aprovecha el ancho sin fijar elementos a una pantalla baja. */
+@media screen and (min-width:600px) and (orientation:landscape) {
+  .hero { padding-top:24px; }
+  .hero-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
+  h1 { font-size:clamp(34px,5vw,48px); }
+  .editor-bar { font-size:10px; }
+  .sidebar ol { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+
+/* 4. TABLET: más espacio y tipografía más amplia. */
+@media screen and (min-width:768px) {
+  .wrap { width:calc(100% - 56px); }
+  .topbar .wrap { min-height:82px; }
+  .brand { font-size:20px; }
+  .toplinks { gap:24px; font-size:14px; }
+  .hero { padding-block:48px 30px; }
+  .facts { margin-top:40px; gap:25px; }
+  .lessons h2 { font-size:28px; }
+  footer .wrap { flex-direction:row; align-items:center; justify-content:space-between; }
+}
+
+/* 5. LAPTOP: distribución en columnas a partir de 1024 px de viewport. */
+@media screen and (min-width:1024px) {
+  .wrap { width:min(1180px,calc(100% - 64px)); }
+  .hero { padding-block:65px 40px; }
+  .hero-grid { grid-template-columns:1.15fr 1fr; gap:55px; }
+  h1 { font-size:clamp(48px,5vw,68px); letter-spacing:-3px; }
+  .hero-copy { font-size:17px; }
+  .editor { box-shadow:10px 10px 0 #e5e6dc; }
+  .editor pre { padding:24px; font-size:15px; }
+  .learning { grid-template-columns:245px minmax(0,1fr); gap:36px; padding-bottom:70px; }
+  .sidebar { padding:0 10px 0 0; border:0; }
+  .sidebar ol { grid-template-columns:minmax(0,1fr); }
+  .lessons section { padding:35px 38px; }
+}
+
+/* Índice fijo solo si la ventana también tiene altura suficiente. */
+@media screen and (min-width:1024px) and (min-height:700px) {
+  .sidebar { position:sticky; top:22px; max-height:calc(100vh - 44px); overflow-y:auto; }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto; }
+}
+
+/* 6. PRINT: documento legible, sin navegación ni fondos oscuros. */
+@page { margin:18mm; }
+@media print {
+  *, *::before, *::after { box-shadow:none !important; text-shadow:none !important; }
+  body { background:white; color:black; font-size:11pt; line-height:1.5; }
+  .wrap { width:100%; margin:0; }
+  .skip, .toplinks, .sidebar, .actions, .facts, footer a,
+  .lessons section>p:last-child { display:none; }
+  .hero-grid, .learning { display:block; }
+  .topbar, .hero, .learning, footer { padding:8px 0; }
+  .hero-grid .editor { display:none; }
+  h1 { font-size:26pt; letter-spacing:-1px; }
+  h1 em, a, .eyebrow, footer strong { color:black; }
+  .lessons section { padding:12px 0; margin:0 0 16px; border:0; border-bottom:1px solid #999; border-radius:0; }
+  .lessons h2 { font-size:18pt; }
+  h2, h3, figcaption { break-after:avoid; }
+  p, li { orphans:3; widows:3; }
+  figure { break-inside:avoid; }
+  pre, pre code { white-space:pre-wrap; overflow-wrap:anywhere; overflow:visible; }
+  pre { font-size:9pt; border:1px solid #aaa; }
+  pre, code, figcaption, dl, .resources, footer, .pill {
+    background:white !important; color:black !important;
+  }
+  footer .wrap { display:block; }
+  .resources { padding:12px 0; }
+}
+</style>
 </head>
 <body>
-<header>
-<h1>Tutorial introductorio de Python</h1>
-<p>Aprende a programar desde cero con explicaciones y ejemplos pensados para estudiantes universitarios. No necesitas experiencia previa. Lee los temas en orden y prueba cada ejemplo por separado.</p>
-<nav aria-label="Índice del tutorial">
-<h2>Índice</h2>
-<ol>
-<li><a href="#tema-1">1. Qué es Python y para qué se utiliza</a></li>
-<li><a href="#tema-2">2. Cómo instalar Python</a></li>
-<li><a href="#tema-3">3. Primer programa con print(&quot;Hola mundo&quot;)</a></li>
-<li><a href="#tema-4">4. Variables</a></li>
-<li><a href="#tema-5">5. Tipos de datos: int, float, str y bool</a></li>
-<li><a href="#tema-6">6. Operadores aritméticos, relacionales y lógicos</a></li>
-<li><a href="#tema-7">7. Entrada de datos utilizando input()</a></li>
-<li><a href="#tema-8">8. Condicionales if, elif y else</a></li>
-<li><a href="#tema-9">9. Bucles for y while</a></li>
-<li><a href="#tema-10">10. Listas</a></li>
-<li><a href="#tema-11">11. Funciones</a></li>
-<li><a href="#tema-12">12. Ejercicio final: registro de notas</a></li>
-<li><a href="#tema-13">13. Conclusión</a></li>
-</ol>
-</nav>
+<a class="skip" href="#tutorial">Saltar al tutorial</a>
+<!-- HEADER: identidad del sitio y navegación principal. -->
+<header class="topbar" id="inicio">
+<div class="wrap">
+<a class="brand" href="#inicio"><span class="logo" aria-hidden="true">py.</span>Python desde cero</a>
+<nav class="toplinks" aria-label="Navegación principal"><a href="#indice">Temario</a><a class="nav-cta" href="#tema-12">Practicar ↗</a></nav>
+</div>
 </header>
-<main>
-<article aria-label="Tutorial completo de Python">
+<!-- CUERPO: contenido principal, secciones del tutorial y recursos. -->
+<main id="tutorial">
+<section class="hero wrap" aria-labelledby="hero-title">
+<div class="hero-grid">
+<div>
+<span class="pill">● TU PRIMER LENGUAJE DE PROGRAMACIÓN</span>
+<h1 id="hero-title">Una idea.<br>Unas líneas.<br><em>Ya estás creando.</em></h1>
+<p class="hero-copy">Aprende Python desde cero, a tu ritmo. Una guía para estudiantes, con ejemplos sencillos y un primer proyecto que puedes hacer tú.</p>
+<div class="actions"><a class="button" href="#tema-1">Empezar a aprender →</a><a class="text-link" href="#indice">Explorar los temas</a></div>
+</div>
+<div class="editor" aria-label="Ejemplo de un primer programa">
+<div class="editor-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>mi_primer_programa.py</span><span>Python 3</span></div>
+<pre tabindex="0" aria-label="Ejemplo de código"><code><span class="comment"># Todo comienza con una línea</span>
+<span class="keyword">print</span>(<span class="string">"Hola mundo"</span>)
+
+nombre = <span class="string">"Estudiante"</span>
+<span class="keyword">print</span>(<span class="string">"¡Bienvenido,"</span>, nombre)</code></pre>
+<div class="output"><small>RESULTADO</small>Hola mundo<br>¡Bienvenido, Estudiante</div>
+</div>
+</div>
+<div class="facts"><span><strong>13</strong> temas paso a paso</span><span><strong>01</strong> proyecto final</span><span><strong>0</strong> conocimientos previos</span></div>
+</section>
+<div class="learning wrap">
+<nav class="sidebar" id="indice" aria-label="Índice del tutorial">
+<p class="eyebrow">TU RUTA</p><h2>Un paso a la vez.</h2><p>Aprende, prueba y sigue avanzando.</p>
+<ol><li><a href="#tema-1"><span>01</span>Qué es Python y para qué se utiliza</a></li>
+<li><a href="#tema-2"><span>02</span>Cómo instalar Python</a></li>
+<li><a href="#tema-3"><span>03</span>Primer programa con print(&quot;Hola mundo&quot;)</a></li>
+<li><a href="#tema-4"><span>04</span>Variables</a></li>
+<li><a href="#tema-5"><span>05</span>Tipos de datos: int, float, str y bool</a></li>
+<li><a href="#tema-6"><span>06</span>Operadores aritméticos, relacionales y lógicos</a></li>
+<li><a href="#tema-7"><span>07</span>Entrada de datos utilizando input()</a></li>
+<li><a href="#tema-8"><span>08</span>Condicionales if, elif y else</a></li>
+<li><a href="#tema-9"><span>09</span>Bucles for y while</a></li>
+<li><a href="#tema-10"><span>10</span>Listas</a></li>
+<li><a href="#tema-11"><span>11</span>Funciones</a></li>
+<li><a href="#tema-12"><span>12</span>Ejercicio final: registro de notas</a></li>
+<li><a href="#tema-13"><span>13</span>Conclusión</a></li></ol>
+<aside class="study-note"><strong>Una buena costumbre</strong><p>Escribe los ejemplos, cambia un valor y observa el resultado. Equivocarse también es aprender.</p></aside>
+</nav>
+<div><article aria-label="Tutorial completo de Python" class="lessons">
 <section id="tema-1" aria-labelledby="titulo-1">
-<h2 id="titulo-1">1. Qué es Python y para qué se utiliza</h2>
+<p class="eyebrow">LECCIÓN 01 / 13</p>
+<h2 id="titulo-1">Qué es Python y para qué se utiliza</h2>
 <p>Python es un lenguaje de programación: permite escribir instrucciones que una computadora puede ejecutar. Su sintaxis es legible y facilita aprender conceptos básicos. Se utiliza en automatización, análisis de datos, inteligencia artificial, aplicaciones web y proyectos científicos.</p>
 <p>Un programa puede realizar un cálculo y mostrar su resultado. <code>print()</code> muestra información en pantalla. Las líneas que comienzan con <code>#</code> son comentarios: explican el código y no se ejecutan.</p>
-<pre><code># Calcular el total de una compra
+<figure>
+<figcaption><strong>Ejemplo en Python</strong></figcaption>
+<pre tabindex="0" aria-label="Ejemplo de código"><code># Calcular el total de una compra
 print(3 * 15)  # Muestra 45</code></pre>
+</figure>
+<p><a href="#indice">↑ Volver al índice</a> · <a href="#tema-2">Siguiente tema →</a></p>
 </section>
+<hr>
 <section id="tema-2" aria-labelledby="titulo-2">
-<h2 id="titulo-2">2. Cómo instalar Python</h2>
+<p class="eyebrow">LECCIÓN 02 / 13</p>
+<h2 id="titulo-2">Cómo instalar Python</h2>
 <p>Utiliza una versión estable de Python 3. Descárgala desde el sitio oficial: https://www.python.org/downloads/. Evita versiones de prueba para comenzar.</p>
-<h3>En Windows</h3>
+<div class="instruction">
+<h3><strong>En Windows</strong> — ver instrucciones</h3>
+
 <ol>
 <li>Descarga el administrador de instalación de Python (Python Install Manager) desde el sitio oficial e instálalo.</li>
 <li>Abre una terminal nueva, como PowerShell, y ejecuta <code>py install 3</code> para instalar una versión estable de Python 3.</li>
 <li>Comprueba la instalación con <code>py --version</code>.</li>
 <li>Escribe <code>py</code> para abrir el intérprete interactivo, donde puedes ejecutar instrucciones de Python.</li>
 </ol>
-<h3>En macOS</h3>
+</div>
+<div class="instruction">
+<h3><strong>En macOS</strong> — ver instrucciones</h3>
+
 <ol>
 <li>Descarga el instalador de Python 3 para macOS desde el sitio oficial.</li>
 <li>Abre el archivo <code>.pkg</code> y sigue las indicaciones del instalador.</li>
 <li>Abre Terminal y ejecuta <code>python3 --version</code> para comprobar la instalación.</li>
 <li>Escribe <code>python3</code> para abrir el intérprete interactivo.</li>
 </ol>
-<h3>En Linux</h3>
+</div>
+<div class="instruction">
+<h3><strong>En Linux</strong> — ver instrucciones</h3>
+
 <p>Comprueba primero si Python ya está instalado ejecutando <code>python3 --version</code> en la terminal. Si no lo está, utiliza el gestor de paquetes de tu distribución. Por ejemplo, en Ubuntu o Debian puedes ejecutar los siguientes comandos de terminal:</p>
-<pre><code>sudo apt update
+<figure>
+<figcaption><strong>Comandos de terminal</strong></figcaption>
+<pre tabindex="0" aria-label="Ejemplo de código"><code>sudo apt update
 sudo apt install python3</code></pre>
+</figure>
+</div>
 <p>Después, escribe <code>python3</code> para abrir el intérprete. En cualquier sistema, verás el indicador <code>&gt;&gt;&gt;</code>: señala que Python espera una instrucción. No copies ese indicador al escribir los ejemplos.</p>
 <p>Prueba este código dentro del intérprete:</p>
-<pre><code>print(&quot;Python está funcionando&quot;)</code></pre>
+<figure>
+<figcaption><strong>Ejemplo en Python</strong></figcaption>
+<pre tabindex="0" aria-label="Ejemplo de código"><code>print(&quot;Python está funcionando&quot;)</code></pre>
+</figure>
 <p>Para salir del intérprete, escribe <code>exit()</code>. Los comandos de instalación se ejecutan en la terminal, no dentro de Python. Puedes consultar las instrucciones oficiales para Windows en https://docs.python.org/3/using/windows.html.</p>
+<p><a href="#indice">↑ Volver al índice</a> · <a href="#tema-3">Siguiente tema →</a></p>
 </section>
+<hr>
 <section id="tema-3" aria-labelledby="titulo-3">
-<h2 id="titulo-3">3. Primer programa con print(&quot;Hola mundo&quot;)</h2>
+<p class="eyebrow">LECCIÓN 03 / 13</p>
+<h2 id="titulo-3">Primer programa con print(&quot;Hola mundo&quot;)</h2>
 <p>Un programa es una secuencia de instrucciones. La función <code>print()</code> muestra un mensaje; las comillas indican que el contenido es texto.</p>
-<pre><code>print(&quot;Hola mundo&quot;)</code></pre>
+<figure>
+<figcaption><strong>Ejemplo en Python</strong></figcaption>
+<pre tabindex="0" aria-label="Ejemplo de código"><code>print(&quot;Hola mundo&quot;)</code></pre>
+</figure>
 <p>La salida será <code>Hola mundo</code>. Para guardar un programa, escribe el código en un editor de texto y guárdalo, por ejemplo, como <code>hola.py</code>. La extensión <code>.py</code> identifica un archivo de Python. Este archivo de práctica lo creas tú; no forma parte de los tres archivos del proyecto.</p>
 <p>Abre la terminal en la carpeta donde guardaste el archivo y ejecuta <code>py hola.py</code> en Windows o <code>python3 hola.py</code> en macOS y Linux. También puedes probar instrucciones individuales directamente en el intérprete.</p>
+<p><a href="#indice">↑ Volver al índice</a> · <a href="#tema-4">Siguiente tema →</a></p>
 </section>
+<hr>
 <section id="tema-4" aria-labelledby="titulo-4">
-<h2 id="titulo-4">4. Variables</h2>
+<p class="eyebrow">LECCIÓN 04 / 13</p>
+<h2 id="titulo-4">Variables</h2>
 <p>Una variable es un nombre que hace referencia a un valor. El operador <code>=</code> asigna un valor a ese nombre. No necesitas declarar el tipo previamente y puedes cambiar el valor durante la ejecución.</p>
-<pre><code>nombre = &quot;Ana&quot;
+<figure>
+<figcaption><strong>Ejemplo en Python</strong></figcaption>
+<pre tabindex="0" aria-label="Ejemplo de código"><code>nombre = &quot;Ana&quot;
 edad = 18
 print(nombre)  # Ana
 print(edad)    # 18
 
 edad = edad + 1
 print(edad)    # 19</code></pre>
+</figure>
 <p>Utiliza nombres descriptivos, como <code>nota_final</code>. No pueden comenzar con un número ni contener espacios. Python distingue mayúsculas de minúsculas: <code>edad</code> y <code>Edad</code> son nombres diferentes. <code>=</code> asigna; no sirve para comparar igualdad.</p>
+<p><a href="#indice">↑ Volver al índice</a> · <a href="#tema-5">Siguiente tema →</a></p>
 </section>
+<hr>
 <section id="tema-5" aria-labelledby="titulo-5">
-<h2 id="titulo-5">5. Tipos de datos: int, float, str y bool</h2>
+<p class="eyebrow">LECCIÓN 05 / 13</p>
+<h2 id="titulo-5">Tipos de datos: int, float, str y bool</h2>
 <p>El tipo de un dato determina qué clase de valor representa y qué operaciones permite.</p>
-<ul>
-<li><code>int</code>: números enteros, como <code>20</code> o <code>-3</code>.</li>
-<li><code>float</code>: números con parte decimal, como <code>8.5</code>. En el código se usa punto decimal.</li>
-<li><code>str</code>: texto entre comillas, como <code>&quot;Universidad&quot;</code>.</li>
-<li><code>bool</code>: valores lógicos, <code>True</code> o <code>False</code>, escritos con mayúscula inicial.</li>
-</ul>
-<pre><code>cantidad = 20          # int
+<dl>
+<dt><strong><code>int</code></strong></dt>
+<dd>números enteros, como <code>20</code> o <code>-3</code>.</dd>
+<dt><strong><code>float</code></strong></dt>
+<dd>números con parte decimal, como <code>8.5</code>. En el código se usa punto decimal.</dd>
+<dt><strong><code>str</code></strong></dt>
+<dd>texto entre comillas, como <code>&quot;Universidad&quot;</code>.</dd>
+<dt><strong><code>bool</code></strong></dt>
+<dd>valores lógicos, <code>True</code> o <code>False</code>, escritos con mayúscula inicial.</dd>
+</dl>
+<figure>
+<figcaption><strong>Ejemplo en Python</strong></figcaption>
+<pre tabindex="0" aria-label="Ejemplo de código"><code>cantidad = 20          # int
 promedio = 8.5         # float
 materia = &quot;Python&quot;    # str
 esta_inscrito = True  # bool
@@ -101,14 +335,20 @@ print(type(cantidad))       # &lt;class &#x27;int&#x27;&gt;
 print(type(promedio))       # &lt;class &#x27;float&#x27;&gt;
 print(type(materia))        # &lt;class &#x27;str&#x27;&gt;
 print(type(esta_inscrito))  # &lt;class &#x27;bool&#x27;&gt;</code></pre>
+</figure>
 <p>La función <code>type()</code> permite consultar el tipo de un valor. El número <code>20</code> y el texto <code>&quot;20&quot;</code> son distintos: el primero permite cálculos directamente; el segundo representa caracteres.</p>
+<p><a href="#indice">↑ Volver al índice</a> · <a href="#tema-6">Siguiente tema →</a></p>
 </section>
+<hr>
 <section id="tema-6" aria-labelledby="titulo-6">
-<h2 id="titulo-6">6. Operadores aritméticos, relacionales y lógicos</h2>
+<p class="eyebrow">LECCIÓN 06 / 13</p>
+<h2 id="titulo-6">Operadores aritméticos, relacionales y lógicos</h2>
 <p>Los operadores permiten calcular valores y construir condiciones.</p>
 <h3>Operadores aritméticos</h3>
 <p>Se utilizan para realizar cálculos: <code>+</code> suma, <code>-</code> resta, <code>*</code> multiplicación, <code>/</code> división, <code>//</code> división entera, <code>%</code> resto y <code>**</code> potencia. La división entera redondea el cociente hacia abajo; por ejemplo, <code>-7 // 2</code> resulta en <code>-4</code>.</p>
-<pre><code>a = 7
+<figure>
+<figcaption><strong>Ejemplo en Python</strong></figcaption>
+<pre tabindex="0" aria-label="Ejemplo de código"><code>a = 7
 b = 2
 print(a + b)   # 9
 print(a - b)   # 5
@@ -118,41 +358,59 @@ print(a // b)  # 3
 print(a % b)   # 1
 print(a ** b)  # 49
 print((a + b) * 2)  # 18</code></pre>
+</figure>
 <p>Los paréntesis ayudan a indicar el orden de las operaciones. No es posible dividir entre cero.</p>
 <h3>Operadores relacionales</h3>
 <p>Comparan valores y producen un resultado booleano: <code>==</code> igual, <code>!=</code> distinto, <code>&gt;</code> mayor, <code>&lt;</code> menor, <code>&gt;=</code> mayor o igual y <code>&lt;=</code> menor o igual.</p>
-<pre><code>nota = 75
+<figure>
+<figcaption><strong>Ejemplo en Python</strong></figcaption>
+<pre tabindex="0" aria-label="Ejemplo de código"><code>nota = 75
 print(nota == 75)  # True
 print(nota != 75)  # False
 print(nota &gt; 80)   # False
 print(nota &lt; 80)   # True
 print(nota &gt;= 60)  # True
 print(nota &lt;= 100) # True</code></pre>
+</figure>
 <h3>Operadores lógicos</h3>
 <p><code>and</code> exige que ambas condiciones sean verdaderas. <code>or</code> exige que al menos una sea verdadera. <code>not</code> invierte el valor lógico de una condición.</p>
-<pre><code>edad = 19
+<figure>
+<figcaption><strong>Ejemplo en Python</strong></figcaption>
+<pre tabindex="0" aria-label="Ejemplo de código"><code>edad = 19
 tiene_credencial = True
 print(edad &gt;= 18 and tiene_credencial)  # True
 print(edad &lt; 18 or tiene_credencial)    # True
 print(not tiene_credencial)            # False</code></pre>
+</figure>
+<p><a href="#indice">↑ Volver al índice</a> · <a href="#tema-7">Siguiente tema →</a></p>
 </section>
+<hr>
 <section id="tema-7" aria-labelledby="titulo-7">
-<h2 id="titulo-7">7. Entrada de datos utilizando input()</h2>
+<p class="eyebrow">LECCIÓN 07 / 13</p>
+<h2 id="titulo-7">Entrada de datos utilizando input()</h2>
 <p><code>input()</code> muestra una pregunta, espera a que escribas una respuesta y la devuelve como texto. Para hacer cálculos, convierte ese texto con <code>int()</code> o <code>float()</code>.</p>
-<pre><code>nombre = input(&quot;¿Cómo te llamas? &quot;)
+<figure>
+<figcaption><strong>Ejemplo en Python</strong></figcaption>
+<pre tabindex="0" aria-label="Ejemplo de código"><code>nombre = input(&quot;¿Cómo te llamas? &quot;)
 edad = int(input(&quot;¿Cuántos años tienes? &quot;))
 altura = float(input(&quot;¿Cuánto mides en metros? Ejemplo: 1.70: &quot;))
 
 print(&quot;Hola,&quot;, nombre)
 print(&quot;El próximo año tendrás&quot;, edad + 1, &quot;años&quot;)
 print(&quot;Tu altura es&quot;, altura, &quot;metros&quot;)</code></pre>
+</figure>
 <p>Si escribes <code>Ana</code>, <code>18</code> y <code>1.70</code>, el programa te saluda e indica que tendrás 19 años. Introduce un entero para la edad y usa punto para los decimales. Si intentas convertir texto no numérico, como <code>&quot;dieciocho&quot;</code>, obtendrás un error <code>ValueError</code>. Por ahora, los ejemplos suponen entradas numéricas válidas.</p>
+<p><a href="#indice">↑ Volver al índice</a> · <a href="#tema-8">Siguiente tema →</a></p>
 </section>
+<hr>
 <section id="tema-8" aria-labelledby="titulo-8">
-<h2 id="titulo-8">8. Condicionales if, elif y else</h2>
+<p class="eyebrow">LECCIÓN 08 / 13</p>
+<h2 id="titulo-8">Condicionales if, elif y else</h2>
 <p>Los condicionales permiten elegir qué instrucciones ejecutar. <code>if</code> evalúa la primera condición; <code>elif</code> comprueba otra si la anterior fue falsa; <code>else</code> se ejecuta cuando ninguna condición anterior se cumple.</p>
 <p>En este ejemplo didáctico, las notas van de 0 a 100 y se aprueba desde 60. Es una regla del ejercicio, no una norma de tu universidad.</p>
-<pre><code>nota = 85
+<figure>
+<figcaption><strong>Ejemplo en Python</strong></figcaption>
+<pre tabindex="0" aria-label="Ejemplo de código"><code>nota = 85
 
 if nota &gt;= 90:
     print(&quot;Excelente&quot;)
@@ -160,28 +418,43 @@ elif nota &gt;= 60:
     print(&quot;Aprobado&quot;)
 else:
     print(&quot;Necesitas reforzar el tema&quot;)</code></pre>
+</figure>
 <p>La salida es <code>Aprobado</code>. Python evalúa las condiciones en orden y ejecuta solamente la primera rama que corresponde. Cada encabezado termina con <code>:</code> y su bloque se escribe con sangría de cuatro espacios. Esa sangría forma parte de la sintaxis.</p>
+<p><a href="#indice">↑ Volver al índice</a> · <a href="#tema-9">Siguiente tema →</a></p>
 </section>
+<hr>
 <section id="tema-9" aria-labelledby="titulo-9">
-<h2 id="titulo-9">9. Bucles for y while</h2>
+<p class="eyebrow">LECCIÓN 09 / 13</p>
+<h2 id="titulo-9">Bucles for y while</h2>
 <p>Un bucle repite instrucciones. Usa <code>for</code> para recorrer elementos o una secuencia de números. Usa <code>while</code> para repetir mientras una condición sea verdadera.</p>
 <h3>Bucle for</h3>
 <p><code>range(1, 4)</code> produce los números 1, 2 y 3. El límite final, 4, no se incluye.</p>
-<pre><code>for numero in range(1, 4):
+<figure>
+<figcaption><strong>Ejemplo en Python</strong></figcaption>
+<pre tabindex="0" aria-label="Ejemplo de código"><code>for numero in range(1, 4):
     print(&quot;Repetición&quot;, numero)</code></pre>
+</figure>
 <p>El programa imprime tres líneas, una para cada número. <code>range(3)</code> también produce tres valores, pero empieza en cero: 0, 1 y 2.</p>
 <h3>Bucle while</h3>
-<pre><code>contador = 1
+<figure>
+<figcaption><strong>Ejemplo en Python</strong></figcaption>
+<pre tabindex="0" aria-label="Ejemplo de código"><code>contador = 1
 
 while contador &lt;= 3:
     print(&quot;Contador:&quot;, contador)
     contador = contador + 1</code></pre>
+</figure>
 <p>Este ejemplo muestra los valores 1, 2 y 3. La actualización del contador permite que la condición llegue a ser falsa. Si olvidas actualizarlo, el bucle puede ejecutarse indefinidamente. Ambos tipos de bucle requieren <code>:</code> y sangría.</p>
+<p><a href="#indice">↑ Volver al índice</a> · <a href="#tema-10">Siguiente tema →</a></p>
 </section>
+<hr>
 <section id="tema-10" aria-labelledby="titulo-10">
-<h2 id="titulo-10">10. Listas</h2>
+<p class="eyebrow">LECCIÓN 10 / 13</p>
+<h2 id="titulo-10">Listas</h2>
 <p>Una lista guarda varios elementos en un orden y permite modificarlos. Se escribe entre corchetes, con sus elementos separados por comas. Las posiciones, llamadas índices, comienzan en cero.</p>
-<pre><code>notas = [70, 85, 90]
+<figure>
+<figcaption><strong>Ejemplo en Python</strong></figcaption>
+<pre tabindex="0" aria-label="Ejemplo de código"><code>notas = [70, 85, 90]
 print(notas[0])  # 70: primer elemento
 
 notas[1] = 88    # Modificar el segundo elemento
@@ -190,21 +463,31 @@ print(len(notas))  # 4: cantidad de elementos
 
 for nota in notas:
     print(nota)</code></pre>
+</figure>
 <p>Después de los cambios, la lista es <code>[70, 88, 90, 95]</code>. <code>append()</code> agrega un elemento y <code>len()</code> devuelve la cantidad de elementos. <code>[]</code> representa una lista vacía. Acceder a una posición inexistente produce un error <code>IndexError</code>.</p>
+<p><a href="#indice">↑ Volver al índice</a> · <a href="#tema-11">Siguiente tema →</a></p>
 </section>
+<hr>
 <section id="tema-11" aria-labelledby="titulo-11">
-<h2 id="titulo-11">11. Funciones</h2>
+<p class="eyebrow">LECCIÓN 11 / 13</p>
+<h2 id="titulo-11">Funciones</h2>
 <p>Una función reúne instrucciones que realizan una tarea y pueden reutilizarse. Se define con <code>def</code>, seguida de su nombre, paréntesis y <code>:</code>. Los parámetros son los nombres que reciben los datos de entrada. <code>return</code> devuelve un resultado y termina la ejecución de la función.</p>
-<pre><code>def calcular_promedio(nota1, nota2):
+<figure>
+<figcaption><strong>Ejemplo en Python</strong></figcaption>
+<pre tabindex="0" aria-label="Ejemplo de código"><code>def calcular_promedio(nota1, nota2):
     promedio = (nota1 + nota2) / 2
     return promedio
 
 resultado = calcular_promedio(80, 90)
 print(&quot;Promedio:&quot;, resultado)  # Promedio: 85.0</code></pre>
+</figure>
 <p>Aquí, <code>nota1</code> y <code>nota2</code> son parámetros; <code>80</code> y <code>90</code> son los argumentos usados al llamar a la función. Definir una función no ejecuta su cuerpo: debes llamarla. <code>print()</code> muestra información, mientras que <code>return</code> entrega un valor que puedes guardar o utilizar en otro cálculo.</p>
+<p><a href="#indice">↑ Volver al índice</a> · <a href="#tema-12">Siguiente tema →</a></p>
 </section>
-<section id="tema-12" aria-labelledby="titulo-12">
-<h2 id="titulo-12">12. Ejercicio final: registro de notas</h2>
+<hr>
+<section class="challenge" id="tema-12" aria-labelledby="titulo-12">
+<p class="eyebrow">LECCIÓN 12 / 13</p>
+<h2 id="titulo-12">Ejercicio final: registro de notas</h2>
 <p>Crea un programa que pida el nombre de un estudiante y tres notas, guarde las notas en una lista, calcule el promedio mediante una función y muestre el resultado. Utiliza notas de 0 a 100. Para este ejercicio, un promedio de al menos 90 es excelente; desde 60 es aprobado; por debajo de 60 requiere refuerzo.</p>
 <ol>
 <li>Pide el nombre con <code>input()</code>.</li>
@@ -215,8 +498,12 @@ print(&quot;Promedio:&quot;, resultado)  # Promedio: 85.0</code></pre>
 <li>Muestra el nombre, el promedio y una clasificación con <code>if</code>, <code>elif</code> y <code>else</code>.</li>
 </ol>
 <p>Intenta resolverlo antes de leer la solución. Introduce valores numéricos finitos con punto decimal cuando sea necesario. El ejemplo valida el intervalo, pero no maneja entradas de texto no numéricas.</p>
-<h3>Solución orientativa</h3>
-<pre><code>def calcular_promedio(notas):
+<div class="instruction">
+<h3><strong>Ver la solución del ejercicio</strong></h3>
+<p>Compara tu propuesta con este ejemplo y revisa cada paso.</p>
+<figure>
+<figcaption><strong>Ejemplo en Python</strong></figcaption>
+<pre tabindex="0" aria-label="Ejemplo de código"><code>def calcular_promedio(notas):
     total = 0
     for nota in notas:
         total = total + nota
@@ -247,8 +534,10 @@ elif promedio &gt;= 60:
     print(&quot;Resultado: aprobado&quot;)
 else:
     print(&quot;Resultado: necesitas reforzar el tema&quot;)</code></pre>
+</figure>
 <p>La función recibe una lista que debe contener al menos una nota. En este programa, el <code>for</code> garantiza tres notas antes de llamarla, por lo que no se divide entre cero.</p>
-<h3>Comprobación manual</h3>
+</div>
+<h3>Comprueba tu resultado</h3>
 <ul>
 <li>Con el nombre Ana y las notas 80, 90 y 100, el promedio es 90.0 y el resultado es excelente.</li>
 <li>Con las notas 50, 60 y 70, el promedio es 60.0 y el resultado es aprobado.</li>
@@ -256,27 +545,33 @@ else:
 <li>Si escribes 120 o -5 como nota, el programa vuelve a pedirla antes de guardarla.</li>
 </ul>
 <p>Como práctica adicional, cambia el programa para registrar cinco notas. Ajusta el límite de <code>range()</code> y comprueba que la función sigue calculando el promedio correctamente.</p>
+<p><a href="#indice">↑ Volver al índice</a> · <a href="#tema-13">Siguiente tema →</a></p>
 </section>
+<hr>
 <section id="tema-13" aria-labelledby="titulo-13">
-<h2 id="titulo-13">13. Conclusión</h2>
+<p class="eyebrow">LECCIÓN 13 / 13</p>
+<h2 id="titulo-13">Conclusión</h2>
 <p>Ya conoces los elementos básicos para escribir programas: mostrar mensajes, almacenar datos, recibir entradas, realizar operaciones, tomar decisiones, repetir tareas, organizar listas y reutilizar instrucciones mediante funciones. Aprender a programar requiere práctica: modifica los ejemplos, predice sus resultados y compara tus predicciones con la ejecución.</p>
 <p>Este último ejemplo resume cómo una función puede recorrer una lista y aplicar una condición:</p>
-<pre><code>def mostrar_aprobados(notas):
+<figure>
+<figcaption><strong>Ejemplo en Python</strong></figcaption>
+<pre tabindex="0" aria-label="Ejemplo de código"><code>def mostrar_aprobados(notas):
     for nota in notas:
         if nota &gt;= 60:
             print(&quot;Nota aprobada:&quot;, nota)
 
 mostrar_aprobados([45, 60, 85])</code></pre>
+</figure>
 <p>La salida muestra las notas 60 y 85. Como siguiente paso, practica con pequeños problemas y aprende a manejar errores de entrada antes de construir programas más grandes.</p>
+<p><a href="#indice">↑ Volver al índice</a> · <a href="#tema-12">Volver a practicar</a></p>
 </section>
+<hr>
 </article>
-<aside aria-label="Documentación de consulta">
-<h2>Documentación de consulta</h2>
-<p>Amplía tu aprendizaje con el <a href="https://docs.python.org/es/3/tutorial/">tutorial oficial de Python en español</a>.</p>
-</aside>
+<aside class="resources"><p class="eyebrow">EL SIGUIENTE PASO</p><h2>La práctica hace la diferencia.</h2><p>Vuelve a los ejemplos cuando lo necesites y explora el <a href="https://docs.python.org/es/3/tutorial/">tutorial oficial de Python</a> para seguir aprendiendo.</p></aside>
+</div>
+</div>
 </main>
-<footer>
-<p>Proyecto educativo: tutorial-python. Material introductorio para estudiantes universitarios.</p>
-</footer>
+<!-- FOOTER: información del proyecto y enlace de regreso. -->
+<footer><div class="wrap"><div><strong>py. / Python desde cero</strong><p>Un proyecto de aprendizaje · Introducción a la programación</p><p>Hecho para aprender, una línea a la vez.</p></div><a href="#inicio">Volver arriba ↑</a></div></footer>
 </body>
 </html>
