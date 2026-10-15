@@ -8,7 +8,7 @@ const formatValues = {
   '16:9': 16 / 9
 };
 
-let presentationConfig;
+const presentationConfig = slidesConfig;
 let currentSlideIndex = 0;
 
 const presentation = document.getElementById('presentation');
@@ -138,17 +138,9 @@ backgroundInput.addEventListener('input', () => {
 
 new ResizeObserver(fitCurrentSlide).observe(presentation);
 
-fetch('indexl.db')
-  .then((response) => {
-    if (!response.ok) throw new Error('No se pudo leer indexl.db');
-    return response.json();
-  })
-  .then((config) => {
-    presentationConfig = config;
-    currentSlideIndex = presentationConfig.slides.findIndex(
-      (slide) => slide.id === presentationConfig.initialSlideId
-    );
-    if (currentSlideIndex === -1) currentSlideIndex = 0;
-    render();
-  })
-  .catch((error) => console.error(error));
+const initialSlideIndex = presentationConfig.slides.findIndex(
+  (slide) => slide.id === presentationConfig.initialSlideId
+);
+
+currentSlideIndex = initialSlideIndex === -1 ? 0 : initialSlideIndex;
+render();
