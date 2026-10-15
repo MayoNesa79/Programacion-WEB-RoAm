@@ -12,31 +12,40 @@
 body {
   margin: 0;
   min-width: 320px;
-  min-height: 100vh;
+  min-height: 100dvh;
   background: var(--page-background);
 }
 
-.presentation {
+.application {
   display: grid;
-  min-height: 100vh;
-  place-items: center;
-  padding: 1rem;
+  height: 100dvh;
+  grid-template-rows: 1fr auto;
+  overflow: hidden;
+}
+
+.presentation {
+  display: flex;
+  min-height: 0;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.75rem, 2vw, 1.5rem);
 }
 
 .slide {
   display: grid;
-  grid-template-rows: 10% 1fr 8%;
-  width: min(100%, 72rem);
+  grid-template-rows: 12% 1fr 10%;
+  min-width: 0;
   aspect-ratio: var(--slide-ratio);
   overflow: hidden;
   background: var(--slide-background);
-  border: 1px solid var(--neutral-border);
-  box-shadow: 0 0.5rem 1.5rem rgb(17 24 39 / 18%);
+  border: 1px solid #b8c0cc;
+  border-radius: 0.25rem;
+  box-shadow: 0 0.35rem 1rem rgb(17 24 39 / 16%);
 }
 
 .slide-header,
 .slide-footer {
-  background: rgb(255 255 255 / 88%);
+  background: #e5e7eb;
 }
 
 .slide-header {
@@ -59,16 +68,63 @@ body {
 
 .slide--cover .slide-header,
 .slide--cover .slide-footer {
-  background: rgb(17 24 39 / 20%);
-  border-color: rgb(255 255 255 / 18%);
+  background: #1f2937;
+  border-color: #374151;
 }
 
 .slide-content {
   min-height: 0;
 }
 
+.controls {
+  padding: clamp(0.75rem, 1.5vw, 1rem);
+  border-top: 1px solid var(--neutral-border);
+}
+
+.controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+}
+
+.controls button {
+  min-height: 2.35rem;
+  white-space: nowrap;
+}
+
+.controls button:disabled,
+.controls input:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.color-control {
+  color: var(--neutral-text);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.9rem;
+}
+
+#background-input {
+  width: 2.5rem;
+  height: 2.35rem;
+  padding: 0.15rem;
+  border: 1px solid var(--neutral-border);
+  border-radius: 0.25rem;
+  background: var(--neutral-light);
+}
+
 @media (max-width: 640px) {
   .presentation {
     padding: 0.5rem;
+  }
+
+  .controls {
+    padding: 0.75rem 0.5rem;
+  }
+
+  .controls-row {
+    gap: 0.45rem;
   }
 }

@@ -8,9 +8,21 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main id="presentation" class="presentation" aria-label="Presentación"></main>
+  <main class="application">
+    <section id="presentation" class="presentation" aria-label="Presentación"></section>
 
-  <script src="slides.config.js"></script>
+    <section class="controls w3-card w3-white" aria-label="Controles de slides">
+      <div class="controls-row">
+        <button id="previous-button" class="w3-button w3-light-grey w3-border w3-round" type="button">Anterior</button>
+        <button id="next-button" class="w3-button w3-light-grey w3-border w3-round" type="button">Siguiente</button>
+        <button id="add-button" class="w3-button w3-light-grey w3-border w3-round" type="button">Agregar slide</button>
+        <button id="delete-button" class="w3-button w3-light-grey w3-border w3-round" type="button">Eliminar slide</button>
+        <label class="color-control" for="background-input">Color de fondo</label>
+        <input id="background-input" type="color" value="#f9fafb">
+      </div>
+    </section>
+  </main>
+
   <script src="app.js"></script>
 </body>
 </html>
