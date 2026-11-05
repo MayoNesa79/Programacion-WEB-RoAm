@@ -41,10 +41,11 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 @media (max-width: 1100px) { .editor-layout { grid-template-columns: 180px minmax(0, 1fr); } .editor-form { grid-column: 1 / -1; } }
 @media (max-width: 640px) { .editor-layout { display: flex; flex-direction: column; padding: 0 12px 12px; } .editor-layout > * { width: 100%; } .app-header, .app-actions { padding: 12px; } .slide-list { display: flex; overflow-x: auto; } .presentation-mode { padding: 48px 8px; } }
 @media print {
-  @page { size: landscape; margin: 0; }
+  @page { size: 16in 9in; margin: 0; }
   .app-shell, .exit-button, .presentation-nav { display: none !important; }
   .presentation-mode { position: static; display: block; padding: 0; background: white; }
   .screen-slide { display: none; }
   .print-slides { display: block; }
-  .print-slides .slide { width: 100vw; height: 100vh; box-shadow: none; break-after: page; }
+  .print-slides .slide { width: 100vw; height: 100vh; box-shadow: none; break-inside: avoid; }
+  .print-slides .slide:not(:last-child) { break-after: page; }
 }
