@@ -1,3 +1,93 @@
+import { useState } from 'react';
+import { useProjectController } from '../controllers/useProjectController';
+import { useSlideController } from '../controllers/useSlideController';
+import { downloadHtml } from '../infrastructure/HtmlExporter';
+import { IndexedDbProjectRepository } from '../infrastructure/IndexedDbProjectRepository';
+import type { Project } from '../models/Project';
+import EditorView from './containers/EditorView';
+import PresentationView from './containers/PresentationView';
+import './styles.css';
+
+const repository = new IndexedDbProjectRepository();
+
 export default function App() {
-  return <main className="w3-container" />;
+  const { projects, saveProject, deleteProject } = useProjectController(repository);
+  const { updateSlide, addSlide, deleteSlide, copySlideToProject, moveSlideToProject } =
+    useSlideController(projects, saveProject);
+  const [projectId, setProjectId] = useState('');
+  const [slideIndex, setSlideIndex] = useState(0);
+  const [isPresentation, setIsPresentation] = useState(false);
+  const [newName, setNewName] = useState('');
+  const [error, setError] = useState('');
+  const project = projects.find((item) => item.id === projectId);
+
+  const run = async (action: () => Promise<void>) => {
+    try { setError(''); await action(); }
+    catch { setError('No se pudo guardar el cambio.'); }
+  };
+
+  const createProject = async () => {
+    const name = newName.trim();
+    if (!name) return;
+    const id = crypto.randomUUID();
+    const created: Project = {
+      id, name, author: '', topic: '', date: new Date().toISOString().slice(0, 10),
+      slides: [{ id: crypto.randomUUID(), type: 'title', title: name, subtitle: '' }]
+    };
+    await run(async () => { await saveProject(created); setProjectId(id); setSlideIndex(0); setNewName(''); });
+  };
+
+  const removeProject = async () => {
+    if (!project) return;
+    await run(async () => { await deleteProject(project.id); setProjectId(''); setSlideIndex(0); });
+  };
+
+  const printProject = () => {
+    if (!project) return;
+    setIsPresentation(true);
+    window.setTimeout(() => window.print(), 0);
+  };
+
+  if (project && isPresentation) {
+    return <PresentationView project={project} slideIndex={slideIndex}
+      setSlideIndex={setSlideIndex} onExit={() => setIsPresentation(false)} />;
+  }
+
+  return <main className="app-shell">
+    <header className="app-header">
+      <h1>Web Slides</h1>
+      <div className="project-bar">
+        <select className="w3-select w3-border" aria-label="Proyecto" value={projectId}
+          onChange={(event) => { setProjectId(event.target.value); setSlideIndex(0); }}>
+          <option value="">Seleccionar proyecto</option>
+          {projects.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
+        </select>
+        <input className="w3-input w3-border" aria-label="Nombre del nuevo proyecto"
+          placeholder="Nuevo proyecto" value={newName}
+          onChange={(event) => setNewName(event.target.value)}
+          onKeyDown={(event) => { if (event.key === 'Enter') void createProject(); }} />
+        <button className="w3-button w3-blue" onClick={() => void createProject()}>Crear</button>
+        {project && <button className="w3-button w3-light-grey" onClick={() => void removeProject()}>Eliminar proyecto</button>}
+      </div>
+    </header>
+    {error && <p className="w3-panel w3-pale-red" role="alert">{error}</p>}
+    {project ? <>
+      <div className="app-actions">
+        <button className="w3-button w3-dark-grey" onClick={() => setIsPresentation(true)}>Presentar</button>
+        <button className="w3-button w3-light-grey" onClick={() => downloadHtml(project)}>Exportar HTML</button>
+        <button className="w3-button w3-light-grey" onClick={printProject}>Exportar PDF / Imprimir</button>
+      </div>
+      <EditorView project={project} projects={projects} slideIndex={Math.min(slideIndex, project.slides.length - 1)}
+        setSlideIndex={setSlideIndex}
+        onSaveProject={async (updated) => run(() => saveProject(updated))}
+        onAddSlide={async () => run(async () => { await addSlide(project); setSlideIndex(project.slides.length); })}
+        onDeleteSlide={async (id) => run(async () => { await deleteSlide(project, id); setSlideIndex(Math.max(0, slideIndex - 1)); })}
+        onSaveSlide={async (slide) => run(() => updateSlide(project, slide))}
+        onCopySlide={async (slide, targetId) => run(() => copySlideToProject(slide, targetId))}
+        onMoveSlide={async (slide, targetId) => run(async () => {
+          await moveSlideToProject(project, slide, targetId);
+          setSlideIndex(Math.max(0, slideIndex - 1));
+        })} />
+    </> : <div className="empty-state"><h2>Mis presentaciones</h2><p>Crea un proyecto para comenzar.</p></div>}
+  </main>;
 }
