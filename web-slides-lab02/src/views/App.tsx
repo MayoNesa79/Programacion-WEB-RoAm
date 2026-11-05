@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useProjectController } from '../controllers/useProjectController';
 import { useSlideController } from '../controllers/useSlideController';
 import { downloadHtml } from '../infrastructure/HtmlExporter';
@@ -20,6 +20,14 @@ export default function App() {
   const [newName, setNewName] = useState('');
   const [error, setError] = useState('');
   const project = projects.find((item) => item.id === projectId);
+
+  useEffect(() => {
+    const onFullscreenChange = () => {
+      if (!document.fullscreenElement) setIsPresentation(false);
+    };
+    document.addEventListener('fullscreenchange', onFullscreenChange);
+    return () => document.removeEventListener('fullscreenchange', onFullscreenChange);
+  }, []);
 
   const run = async (action: () => Promise<void>) => {
     try { setError(''); await action(); }
@@ -48,9 +56,34 @@ export default function App() {
     window.setTimeout(() => window.print(), 0);
   };
 
+  const startPresentation = async () => {
+    try {
+      setError('');
+      await document.documentElement.requestFullscreen();
+      setIsPresentation(true);
+    } catch {
+      setError('El navegador no pudo abrir la presentación en pantalla completa.');
+    }
+  };
+
+  const stopPresentation = () => {
+    if (document.fullscreenElement) void document.exitFullscreen();
+    setIsPresentation(false);
+  };
+
+  const exportHtml = async () => {
+    if (!project) return;
+    try {
+      setError('');
+      await downloadHtml(project);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'No se pudo exportar el HTML.');
+    }
+  };
+
   if (project && isPresentation) {
     return <PresentationView project={project} slideIndex={slideIndex}
-      setSlideIndex={setSlideIndex} onExit={() => setIsPresentation(false)} />;
+      setSlideIndex={setSlideIndex} onExit={stopPresentation} />;
   }
 
   return <main className="app-shell">
@@ -73,8 +106,8 @@ export default function App() {
     {error && <p className="w3-panel w3-pale-red" role="alert">{error}</p>}
     {project ? <>
       <div className="app-actions">
-        <button className="w3-button w3-dark-grey" onClick={() => setIsPresentation(true)}>Presentar</button>
-        <button className="w3-button w3-light-grey" onClick={() => downloadHtml(project)}>Exportar HTML</button>
+        <button className="w3-button w3-dark-grey" onClick={() => void startPresentation()}>Presentar</button>
+        <button className="w3-button w3-light-grey" onClick={() => void exportHtml()}>Exportar HTML</button>
         <button className="w3-button w3-light-grey" onClick={printProject}>Exportar PDF / Imprimir</button>
       </div>
       <EditorView project={project} projects={projects} slideIndex={Math.min(slideIndex, project.slides.length - 1)}
