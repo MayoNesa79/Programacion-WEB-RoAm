@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import SlideRenderer from '../views/components/SlideRenderer';
 import type { Project } from '../models/Project';
 
@@ -24,4 +24,10 @@ it('muestra el layout combinado y los datos de desarrollo', () => {
   expect(screen.getByText('Ana')).toBeTruthy();
   expect(screen.getByText('Web')).toBeTruthy();
   expect(screen.getByText('1')).toBeTruthy();
+});
+
+it('avisa cuando la URL de imagen no se puede cargar', () => {
+  render(<SlideRenderer project={project} slide={project.slides[1]} number={1} />);
+  fireEvent.error(screen.getByRole('img'));
+  expect(screen.getByRole('alert').textContent).toContain('No se pudo cargar la imagen');
 });

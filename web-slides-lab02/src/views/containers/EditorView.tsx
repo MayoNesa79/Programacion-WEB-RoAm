@@ -59,7 +59,10 @@ export default function EditorView(props: Props) {
         {draft.layout !== 'image-only' && <label>Texto<textarea className="w3-input w3-border" rows={5}
           value={draft.text} onChange={(event) => setField('text', event.target.value)} /></label>}
         {draft.layout !== 'text-only' && <label>URL de imagen<input className="w3-input w3-border" type="url"
-          value={draft.imageUrl} onChange={(event) => setField('imageUrl', event.target.value)} /></label>}
+          placeholder="https://sitio.com/imagen.jpg" value={draft.imageUrl}
+          onChange={(event) => setField('imageUrl', event.target.value)} />
+          <small>Usa la dirección directa de una imagen pública y pulsa Guardar diapositiva.</small>
+        </label>}
       </>}
       <button className="w3-button w3-blue w3-block" onClick={() => void props.onSaveSlide(draft)}>Guardar diapositiva</button>
       {slideIndex > 0 && <>
