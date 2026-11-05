@@ -79,7 +79,15 @@ export default function App() {
       </div>
       <EditorView project={project} projects={projects} slideIndex={Math.min(slideIndex, project.slides.length - 1)}
         setSlideIndex={setSlideIndex}
-        onSaveProject={async (updated) => run(() => saveProject(updated))}
+        onSaveProject={async (updated) => {
+          try {
+            setError('');
+            await saveProject(updated);
+          } catch (cause) {
+            setError('No se pudo guardar el cambio.');
+            throw cause;
+          }
+        }}
         onAddSlide={async () => run(async () => { await addSlide(project); setSlideIndex(project.slides.length); })}
         onDeleteSlide={async (id) => run(async () => { await deleteSlide(project, id); setSlideIndex(Math.max(0, slideIndex - 1)); })}
         onSaveSlide={async (slide) => run(() => updateSlide(project, slide))}

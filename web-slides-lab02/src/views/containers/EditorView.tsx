@@ -21,10 +21,11 @@ export default function EditorView(props: Props) {
   const slide = project.slides[slideIndex];
   const [draft, setDraft] = useState<Slide>(slide);
   const [projectDraft, setProjectDraft] = useState({ author: project.author, topic: project.topic, date: project.date });
+  const [dataSaved, setDataSaved] = useState(false);
   const [targetId, setTargetId] = useState('');
   useEffect(() => { setDraft(slide); }, [slide]);
   useEffect(() => { setProjectDraft({ author: project.author, topic: project.topic, date: project.date }); }, [project.author, project.topic, project.date]);
-  useEffect(() => { setTargetId(''); }, [project.id]);
+  useEffect(() => { setTargetId(''); setDataSaved(false); }, [project.id]);
   const otherProjects = projects.filter((item) => item.id !== project.id);
 
   const setField = (name: string, value: string) => {
@@ -76,12 +77,24 @@ export default function EditorView(props: Props) {
         </>}
       </>}
       <h3>Datos del proyecto</h3>
+      <p className="project-data-hint">Autor, tópico y fecha aparecen en las diapositivas de desarrollo.</p>
       {(['author', 'topic', 'date'] as const).map((field) => <label key={field}>
         {field === 'author' ? 'Autor' : field === 'topic' ? 'Tópico' : 'Fecha'}
         <input className="w3-input w3-border" type={field === 'date' ? 'date' : 'text'}
-          value={projectDraft[field]} onChange={(event) => setProjectDraft((previous) => ({ ...previous, [field]: event.target.value }))} />
+          value={projectDraft[field]} onChange={(event) => {
+            setDataSaved(false);
+            setProjectDraft((previous) => ({ ...previous, [field]: event.target.value }));
+          }} />
       </label>)}
-      <button className="w3-button w3-light-grey w3-block" onClick={() => void props.onSaveProject({ ...project, ...projectDraft })}>Guardar datos</button>
+      <button className="w3-button w3-light-grey w3-block" onClick={async () => {
+        try {
+          await props.onSaveProject({ ...project, ...projectDraft });
+          setDataSaved(true);
+        } catch {
+          setDataSaved(false);
+        }
+      }}>Guardar datos</button>
+      {dataSaved && <p className="save-confirmation" role="status">Datos guardados</p>}
     </aside>
   </div>;
 }

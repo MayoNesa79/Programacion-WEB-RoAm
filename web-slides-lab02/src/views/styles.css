@@ -17,6 +17,8 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 .slide-list { display: grid; gap: 8px; margin-bottom: 12px; }
 .editor-form { display: grid; gap: 12px; }
 .editor-form label { display: grid; gap: 4px; }
+.project-data-hint { margin: 0; color: #526071; font-size: 14px; }
+.save-confirmation { margin: 0; color: #17643b; font-weight: 600; }
 .preview-area { min-width: 0; display: grid; place-items: center; }
 .slide { width: 100%; aspect-ratio: 16 / 9; background: white; display: flex; flex-direction: column; box-shadow: 0 3px 16px #0002; overflow: hidden; }
 .slide-title { background: #172033; color: white; justify-content: center; text-align: center; }
