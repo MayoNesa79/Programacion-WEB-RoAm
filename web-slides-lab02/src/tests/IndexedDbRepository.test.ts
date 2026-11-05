@@ -1,3 +1,4 @@
+/** @jest-environment node */
 import 'fake-indexeddb/auto';
 import { IndexedDbProjectRepository } from '../infrastructure/IndexedDbProjectRepository';
 import type { Project } from '../models/Project';
