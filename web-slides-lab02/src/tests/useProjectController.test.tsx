@@ -22,6 +22,15 @@ function createRepository(): jest.Mocked<IProjectRepository> {
 }
 
 describe('useProjectController', () => {
+  it('muestra un aviso cuando no puede cargar la API', async () => {
+    const repository = createRepository();
+    repository.list.mockRejectedValue(new Error('sin conexión'));
+    const { result } = renderHook(() => useProjectController(repository));
+
+    await waitFor(() => expect(result.current.loadError).toContain('API de proyectos'));
+    expect(result.current.projects).toEqual([]);
+  });
+
   it('carga proyectos desde el repositorio al iniciar', async () => {
     const repository = createRepository();
     repository.list.mockResolvedValue([project]);

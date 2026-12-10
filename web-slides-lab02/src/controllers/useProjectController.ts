@@ -4,9 +4,15 @@ import type { IProjectRepository } from '../models/ports/IProjectRepository';
 
 export function useProjectController(repository: IProjectRepository) {
   const [projects, setProjects] = useState<Project[]>([]);
+  const [loadError, setLoadError] = useState('');
 
   const loadProjects = useCallback(async () => {
-    setProjects(await repository.list());
+    try {
+      setProjects(await repository.list());
+      setLoadError('');
+    } catch {
+      setLoadError('No se pudo conectar con la API de proyectos.');
+    }
   }, [repository]);
 
   useEffect(() => {
@@ -23,5 +29,5 @@ export function useProjectController(repository: IProjectRepository) {
     await loadProjects();
   };
 
-  return { projects, loadProjects, saveProject, deleteProject };
+  return { projects, loadError, loadProjects, saveProject, deleteProject };
 }

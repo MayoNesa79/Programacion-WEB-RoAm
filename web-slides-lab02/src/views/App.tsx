@@ -2,16 +2,16 @@ import { useEffect, useState } from 'react';
 import { useProjectController } from '../controllers/useProjectController';
 import { useSlideController } from '../controllers/useSlideController';
 import { downloadHtml } from '../infrastructure/HtmlExporter';
-import { IndexedDbProjectRepository } from '../infrastructure/IndexedDbProjectRepository';
+import { ApiProjectRepository } from '../infrastructure/ApiProjectRepository';
 import type { Project } from '../models/Project';
 import EditorView from './containers/EditorView';
 import PresentationView from './containers/PresentationView';
 import './styles.css';
 
-const repository = new IndexedDbProjectRepository();
+const repository = new ApiProjectRepository(import.meta.env.VITE_API_URL);
 
 export default function App() {
-  const { projects, saveProject, deleteProject } = useProjectController(repository);
+  const { projects, loadError, saveProject, deleteProject } = useProjectController(repository);
   const { updateSlide, addSlide, deleteSlide, copySlideToProject, moveSlideToProject } =
     useSlideController(projects, saveProject);
   const [projectId, setProjectId] = useState('');
@@ -103,7 +103,7 @@ export default function App() {
         {project && <button className="w3-button w3-light-grey" onClick={() => void removeProject()}>Eliminar proyecto</button>}
       </div>
     </header>
-    {error && <p className="w3-panel w3-pale-red" role="alert">{error}</p>}
+    {(error || loadError) && <p className="w3-panel w3-pale-red" role="alert">{error || loadError}</p>}
     {project ? <>
       <div className="app-actions">
         <button className="w3-button w3-dark-grey" onClick={() => void startPresentation()}>Presentar</button>

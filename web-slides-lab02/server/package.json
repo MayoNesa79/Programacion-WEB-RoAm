@@ -1,0 +1,17 @@
+{
+  "name": "web-slides-api",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node --env-file=.env start.js",
+    "start": "node start.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "mongodb": "^7.10.0"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}
