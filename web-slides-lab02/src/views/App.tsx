@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useProjectController } from '../controllers/useProjectController';
 import { useSlideController } from '../controllers/useSlideController';
 import { downloadHtml } from '../infrastructure/HtmlExporter';
@@ -8,10 +8,13 @@ import EditorView from './containers/EditorView';
 import PresentationView from './containers/PresentationView';
 import './styles.css';
 
-const repository = new ApiProjectRepository(import.meta.env.VITE_API_URL);
-
 export default function App() {
-  const { projects, loadError, saveProject, deleteProject } = useProjectController(repository);
+  const [token, setToken] = useState('');
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
+  const [loginError, setLoginError] = useState('');
+  const repository = useMemo(() => new ApiProjectRepository(import.meta.env.VITE_API_URL, token), [token]);
+  const { projects, loadError, saveProject, deleteProject } = useProjectController(repository, Boolean(token));
   const { updateSlide, addSlide, deleteSlide, copySlideToProject, moveSlideToProject } =
     useSlideController(projects, saveProject);
   const [projectId, setProjectId] = useState('');
@@ -20,6 +23,17 @@ export default function App() {
   const [newName, setNewName] = useState('');
   const [error, setError] = useState('');
   const project = projects.find((item) => item.id === projectId);
+
+  const login = async () => {
+    try {
+      setLoginError('');
+      const received = await ApiProjectRepository.login(import.meta.env.VITE_API_URL || '', username, password);
+      setToken(received);
+      setPassword('');
+    } catch {
+      setLoginError('No se pudo iniciar sesión. Revisa tus datos.');
+    }
+  };
 
   useEffect(() => {
     const onFullscreenChange = () => {
@@ -86,9 +100,27 @@ export default function App() {
       setSlideIndex={setSlideIndex} onExit={stopPresentation} />;
   }
 
+  if (!token) {
+    return <main className="login-screen">
+      <form className="login-card w3-card w3-white" onSubmit={(event) => { event.preventDefault(); void login(); }}>
+        <h1>Web Slides</h1>
+        <h2>Iniciar sesión</h2>
+        <label htmlFor="username">Usuario</label>
+        <input id="username" className="w3-input w3-border" value={username}
+          onChange={(event) => setUsername(event.target.value)} required />
+        <label htmlFor="password">Contraseña</label>
+        <input id="password" type="password" className="w3-input w3-border" value={password}
+          onChange={(event) => setPassword(event.target.value)} required />
+        {loginError && <p className="w3-panel w3-pale-red" role="alert">{loginError}</p>}
+        <button className="w3-button w3-blue" type="submit">Entrar</button>
+      </form>
+    </main>;
+  }
+
   return <main className="app-shell">
     <header className="app-header">
       <h1>Web Slides</h1>
+      <button className="w3-button w3-light-grey" onClick={() => { setToken(''); setProjectId(''); }}>Salir</button>
       <div className="project-bar">
         <select className="w3-select w3-border" aria-label="Proyecto" value={projectId}
           onChange={(event) => { setProjectId(event.target.value); setSlideIndex(0); }}>

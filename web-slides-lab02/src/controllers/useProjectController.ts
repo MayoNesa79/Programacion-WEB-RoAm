@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import type { Project } from '../models/Project';
 import type { IProjectRepository } from '../models/ports/IProjectRepository';
 
-export function useProjectController(repository: IProjectRepository) {
+export function useProjectController(repository: IProjectRepository, enabled = true) {
   const [projects, setProjects] = useState<Project[]>([]);
   const [loadError, setLoadError] = useState('');
 
@@ -16,8 +16,9 @@ export function useProjectController(repository: IProjectRepository) {
   }, [repository]);
 
   useEffect(() => {
-    void loadProjects();
-  }, [loadProjects]);
+    if (enabled) void loadProjects();
+    else setProjects([]);
+  }, [enabled, loadProjects]);
 
   const saveProject = async (project: Project) => {
     await repository.save(project);

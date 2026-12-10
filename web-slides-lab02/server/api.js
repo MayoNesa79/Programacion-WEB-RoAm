@@ -20,20 +20,25 @@ async function readJson(request) {
   return JSON.parse(body);
 }
 
-export function createApiServer(collection, allowedOrigin = '') {
+export function createApiServer(collection, allowedOrigin = '', auth) {
   return createServer(async (request, response) => {
     const origin = request.headers.origin;
     if (origin && origin === allowedOrigin) {
       response.setHeader('Access-Control-Allow-Origin', origin);
       response.setHeader('Vary', 'Origin');
-      response.setHeader('Access-Control-Allow-Methods', 'GET, PUT, DELETE, OPTIONS');
-      response.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+      response.setHeader('Access-Control-Allow-Methods', 'GET, PUT, DELETE, POST, OPTIONS');
+      response.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
     }
 
     const send = (status, data) => {
       response.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8' });
       response.end(data === undefined ? '' : JSON.stringify(data));
     };
+
+    if (origin && origin !== allowedOrigin) {
+      send(403, { error: 'Origen no permitido' });
+      return;
+    }
 
     if (request.method === 'OPTIONS') {
       send(origin === allowedOrigin ? 204 : 403);
@@ -44,6 +49,19 @@ export function createApiServer(collection, allowedOrigin = '') {
       const url = new URL(request.url, 'http://localhost');
       if (url.pathname === '/api/health' && request.method === 'GET') {
         send(200, { ok: true });
+        return;
+      }
+      if (url.pathname === '/api/login' && request.method === 'POST') {
+        let credentials;
+        try { credentials = await readJson(request); }
+        catch { send(400, { error: 'JSON inválido o demasiado grande' }); return; }
+        const token = auth.login(credentials?.username, credentials?.password);
+        send(token ? 200 : 401, token ? { token } : { error: 'Credenciales incorrectas' });
+        return;
+      }
+      const bearer = /^Bearer (.+)$/.exec(request.headers.authorization || '');
+      if (!bearer || !auth.valid(bearer[1])) {
+        send(401, { error: 'Se requiere un token válido' });
         return;
       }
       if (url.pathname === '/api/projects' && request.method === 'GET') {

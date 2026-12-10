@@ -13,3 +13,9 @@ services:
         value: web_slides
       - key: ALLOWED_ORIGIN
         value: https://silver-concha-d353fe.netlify.app
+      - key: AUTH_USERNAME
+        sync: false
+      - key: AUTH_PASSWORD
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
