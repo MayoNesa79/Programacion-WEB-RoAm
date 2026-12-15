@@ -8,20 +8,37 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 
 .app-shell { min-height: 100vh; }
 .login-screen { min-height: 100vh; display: grid; place-items: center; padding: 24px; background: #eaf0f2; }
-.login-card { width: min(100%, 400px); padding: 32px; display: grid; gap: 12px; border: 1px solid #dce5e9; border-radius: 12px; box-shadow: 0 12px 35px #19314918; }
-.login-card h1, .login-card h2 { margin: 0; }
-.login-card h1 { color: #183246; font-size: 30px; letter-spacing: -.04em; }
-.login-card h2 { margin: 0 0 8px; color: #587082; font-size: 17px; font-weight: 400; }
+.login-layout { width: min(100%, 920px); min-height: 490px; display: grid; grid-template-columns: 1fr 390px; overflow: hidden; border-radius: 16px; background: white; box-shadow: 0 16px 45px #1931491c; }
+.login-welcome { position: relative; padding: 48px; overflow: hidden; background: linear-gradient(145deg, #193246, #2a6071); color: white; }
+.login-brand { font-size: 20px; font-weight: 700; letter-spacing: -.035em; }
+.login-welcome h1 { max-width: 360px; margin: 64px 0 16px; font-size: clamp(34px, 4vw, 48px); font-weight: 700; line-height: 1.12; letter-spacing: -.045em; }
+.login-welcome p { max-width: 340px; margin: 0; color: #d3e4e9; font-size: 16px; line-height: 1.55; }
+.login-preview { position: absolute; right: 40px; bottom: -36px; width: 210px; height: 126px; transform: rotate(-8deg); background: #f7fbfc; border: 8px solid #d6e7e9; border-radius: 8px; box-shadow: -28px -18px 0 #ffffff26; }
+.login-preview span { display: block; height: 8px; margin: 14px 18px; border-radius: 4px; background: #9bbbc3; }
+.login-preview span:first-child { width: 55%; height: 14px; background: #306b7c; }
+.login-preview span:last-child { width: 67%; }
+.login-card { align-content: center; padding: 42px 36px; display: grid; gap: 12px; }
+.login-card h2 { margin: 0; color: #193246; font-size: 27px; font-weight: 700; letter-spacing: -.035em; }
+.login-card p { margin: 0 0 14px; color: #667b88; }
 .login-card label { margin-top: 6px; color: #384e5e; font-weight: 600; }
 .login-card button { margin-top: 12px; }
+.login-card .w3-panel { margin: 0; padding: 10px; font-size: 13px; }
 
-.app-header { background: #193246; color: white; padding: 18px max(24px, calc((100vw - 1480px) / 2)); }
-.app-header h1 { display: inline-block; margin: 0 0 18px; font-size: 26px; font-weight: 700; letter-spacing: -.04em; }
-.app-header > button { float: right; }
-.project-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; clear: both; }
-.project-bar select { width: min(100%, 320px); }
-.project-bar input { width: min(100%, 280px); }
-.app-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; max-width: 1528px; margin: 0 auto; padding: 20px 24px 16px; }
+.app-header { background: #193246; color: white; }
+.app-topbar { max-width: 1528px; margin: 0 auto; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.app-topbar h1 { margin: 0; font-size: 25px; font-weight: 700; letter-spacing: -.04em; }
+.app-topbar span { color: #c5d9e1; font-size: 13px; }
+.app-topbar .logout-button { border: 1px solid #7896a3; background: transparent; color: white; }
+.app-topbar .logout-button:hover { background: #2e5163; }
+.workspace-toolbar { background: #fff; border-bottom: 1px solid #dae4e9; }
+.project-bar { max-width: 1528px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.workspace-label { margin-right: 4px; color: #4b6372; font-size: 14px; font-weight: 700; }
+.project-bar select { width: min(100%, 300px); }
+.create-project { display: flex; gap: 8px; flex: 1 1 300px; max-width: 380px; }
+.create-project input { min-width: 0; flex: 1; }
+.project-bar .delete-project { margin-left: auto; border: 1px solid #dfc8c7; background: #fff6f5; color: #8b4642; }
+.project-bar .delete-project:hover { background: #fce9e7; }
+.app-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; max-width: 1528px; margin: 0 auto; padding: 18px 24px; }
 .empty-state { max-width: 600px; margin: 80px auto; padding: 40px 24px; text-align: center; color: #5e7180; }
 .empty-state h2 { margin: 0 0 10px; color: #193246; }
 .app-shell .w3-button, .login-card .w3-button, .presentation-mode .w3-button { border-radius: 7px; }
@@ -78,8 +95,16 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 
 @media (max-width: 1150px) { .editor-layout { grid-template-columns: 190px minmax(0, 1fr); } .editor-form { grid-column: 1 / -1; } }
 @media (max-width: 700px) {
-  .app-header { padding: 16px; }
-  .app-header h1 { margin-bottom: 14px; }
+  .login-layout { max-width: 420px; min-height: 0; grid-template-columns: 1fr; }
+  .login-welcome { padding: 24px 28px; }
+  .login-welcome h1 { margin: 22px 0 8px; font-size: 31px; }
+  .login-welcome p { font-size: 14px; }
+  .login-preview { display: none; }
+  .login-card { padding: 28px; }
+  .app-topbar { padding: 14px 16px; }
+  .app-topbar h1 { font-size: 22px; }
+  .project-bar { padding: 14px 16px; }
+  .workspace-label { width: 100%; }
   .app-actions { padding: 16px; }
   .editor-layout { display: flex; flex-direction: column; gap: 14px; padding: 0 16px 24px; }
   .editor-layout > * { width: 100%; }
@@ -89,7 +114,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   .presentation-mode { padding: 48px 8px 24px; }
 }
 @media (max-width: 460px) {
-  .project-bar select, .project-bar input { width: 100%; }
+  .project-bar select, .create-project { width: 100%; max-width: none; }
+  .project-bar .delete-project { margin-left: 0; }
   .app-actions .w3-button { flex: 1 1 auto; }
   .panel { padding: 16px; }
 }

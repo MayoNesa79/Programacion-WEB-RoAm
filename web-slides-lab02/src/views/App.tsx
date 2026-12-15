@@ -102,39 +102,56 @@ export default function App() {
 
   if (!token) {
     return <main className="login-screen">
-      <form className="login-card w3-card w3-white" onSubmit={(event) => { event.preventDefault(); void login(); }}>
-        <h1>Web Slides</h1>
-        <h2>Iniciar sesión</h2>
-        <label htmlFor="username">Usuario</label>
-        <input id="username" className="w3-input w3-border" value={username}
-          onChange={(event) => setUsername(event.target.value)} required />
-        <label htmlFor="password">Contraseña</label>
-        <input id="password" type="password" className="w3-input w3-border" value={password}
-          onChange={(event) => setPassword(event.target.value)} required />
-        {loginError && <p className="w3-panel w3-pale-red" role="alert">{loginError}</p>}
-        <button className="w3-button w3-blue" type="submit">Entrar</button>
-      </form>
+      <div className="login-layout">
+        <section className="login-welcome">
+          <span className="login-brand">Web Slides</span>
+          <h1>Tus ideas, en diapositivas.</h1>
+          <p>Crea, organiza y presenta tus proyectos desde un editor sencillo.</p>
+          <div className="login-preview" aria-hidden="true"><span /><span /><span /></div>
+        </section>
+        <form className="login-card w3-white" onSubmit={(event) => { event.preventDefault(); void login(); }}>
+          <h2>Iniciar sesión</h2>
+          <p>Accede a tus presentaciones.</p>
+          <label htmlFor="username">Usuario</label>
+          <input id="username" className="w3-input w3-border" value={username}
+            onChange={(event) => setUsername(event.target.value)} required />
+          <label htmlFor="password">Contraseña</label>
+          <input id="password" type="password" className="w3-input w3-border" value={password}
+            onChange={(event) => setPassword(event.target.value)} required />
+          {loginError && <p className="w3-panel w3-pale-red" role="alert">{loginError}</p>}
+          <button className="w3-button w3-blue w3-block" type="submit">Entrar</button>
+        </form>
+      </div>
     </main>;
   }
 
   return <main className="app-shell">
     <header className="app-header">
-      <h1>Web Slides</h1>
-      <button className="w3-button w3-light-grey" onClick={() => { setToken(''); setProjectId(''); }}>Salir</button>
+      <div className="app-topbar">
+        <div><h1>Web Slides</h1><span>Editor de presentaciones</span></div>
+        <button className="w3-button logout-button" onClick={() => {
+          setToken(''); setProjectId(''); setUsername('');
+        }}>Cerrar sesión</button>
+      </div>
+    </header>
+    <div className="workspace-toolbar">
       <div className="project-bar">
+        <span className="workspace-label">Proyecto</span>
         <select className="w3-select w3-border" aria-label="Proyecto" value={projectId}
           onChange={(event) => { setProjectId(event.target.value); setSlideIndex(0); }}>
           <option value="">Seleccionar proyecto</option>
           {projects.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
         </select>
-        <input className="w3-input w3-border" aria-label="Nombre del nuevo proyecto"
-          placeholder="Nuevo proyecto" value={newName}
-          onChange={(event) => setNewName(event.target.value)}
-          onKeyDown={(event) => { if (event.key === 'Enter') void createProject(); }} />
-        <button className="w3-button w3-blue" onClick={() => void createProject()}>Crear</button>
-        {project && <button className="w3-button w3-light-grey" onClick={() => void removeProject()}>Eliminar proyecto</button>}
+        <div className="create-project">
+          <input className="w3-input w3-border" aria-label="Nombre del nuevo proyecto"
+            placeholder="Nombre de nueva presentación" value={newName}
+            onChange={(event) => setNewName(event.target.value)}
+            onKeyDown={(event) => { if (event.key === 'Enter') void createProject(); }} />
+          <button className="w3-button w3-blue" onClick={() => void createProject()}>Crear</button>
+        </div>
+        {project && <button className="w3-button delete-project" onClick={() => void removeProject()}>Eliminar proyecto</button>}
       </div>
-    </header>
+    </div>
     {(error || loadError) && <p className="w3-panel w3-pale-red" role="alert">{error || loadError}</p>}
     {project ? <>
       <div className="app-actions">
