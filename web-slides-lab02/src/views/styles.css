@@ -40,6 +40,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .slide-list { display: grid; gap: 7px; margin-bottom: 14px; }
 .slide-list .w3-button { text-align: left; border-color: #d6e0e5 !important; }
 .slide-list .w3-blue { border-color: #287990 !important; }
+.editor-layout > .panel:first-child > .w3-button { white-space: normal; padding: 10px 6px; line-height: 1.25; }
 .editor-form { display: grid; gap: 14px; }
 .editor-form label { display: grid; gap: 6px; color: #344c5e; font-size: 14px; font-weight: 600; }
 .editor-form small { color: #617786; font-size: 12px; font-weight: 400; line-height: 1.4; }
