@@ -178,6 +178,8 @@ export default function App() {
           await moveSlideToProject(project, slide, targetId);
           setSlideIndex(Math.max(0, slideIndex - 1));
         })} />
-    </> : <div className="empty-state"><h2>Mis presentaciones</h2><p>Crea un proyecto para comenzar.</p></div>}
+    </> : <div className="empty-state"><h2>Mis presentaciones</h2>
+      <p>{projects.length ? 'Selecciona una presentación o crea una nueva.' : 'Crea un proyecto para comenzar.'}</p>
+    </div>}
   </main>;
 }
