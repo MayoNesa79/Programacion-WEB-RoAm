@@ -4,6 +4,15 @@ La interfaz usa una API para guardar proyectos en MongoDB. La conexión a MongoD
 
 Versión publicada: [interfaz en Netlify](https://silver-concha-d353fe.netlify.app/) y [estado de la API en Render](https://web-slides-api.onrender.com/api/health).
 
+## Acceso para la evaluación
+
+Abre la interfaz publicada e inicia sesión con la cuenta de demostración:
+
+- Usuario: `Usuario`
+- Contraseña: `Password`
+
+Esta cuenta es pública y permite probar la creación, edición y eliminación de proyectos.
+
 ## Desarrollo local
 
 Se necesita Node.js 20.19 o posterior y una cuenta de MongoDB Atlas.
